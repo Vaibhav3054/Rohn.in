@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | RØHN.in</title>
+    <meta name="description" content="Discover premium men's fashion essentials at RØHN.in - Crafted in Shadow. Worn in Power.">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Product Details | RØHN.in">
+    <meta property="og:description" content="Premium men's fashion essentials - Crafted in Shadow. Worn in Power.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rohn.in">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+        <!-- Launch Banner -->
+        <div class="launch-banner">
+            <div class="container">
+                <span class="launch-text">LAUNCHING 11.11.25</span>
+                <div class="countdown">
+                    <span id="days">00</span>D <span id="hours">00</span>H <span id="minutes">00</span>M
+                </div>
+                <button class="early-access-btn" onclick="openEarlyAccessModal()">
+                    <span class="btn-icon">⚡</span>
+                    Early Access
+                </button>
+            </div>
+        </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="index.html" class="logo">
+                    RØHN<span class="logo-domain">.in</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html#collections" class="nav-link">Collections</a>
+                <a href="index.html#about" class="nav-link">About</a>
+                <a href="index.html#craftsmanship" class="nav-link">Craftsmanship</a>
+                <a href="index.html#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="search-btn" id="searchButton" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                
+                <button class="cart-btn" aria-label="Cart" id="cartButton">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                
+                <button class="mobile-menu-btn" id="mobileMenuButton" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <div class="search-input-container">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search products..." class="search-modal-input">
+                </div>
+                <button class="search-close" id="searchClose">&times;</button>
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- Search results will appear here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Your Cart</h3>
+            <button class="cart-close" id="cartClose">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically inserted here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total: ₹<span id="cartTotal">0</span></span>
+            </div>
+            <button class="btn btn-primary btn-full">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Breadcrumb Navigation -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="index.html" class="breadcrumb-link">Home</a>
+            <span class="breadcrumb-separator">/</span>
+            <a href="index.html#collections" class="breadcrumb-link">Collections</a>
+            <span class="breadcrumb-separator">/</span>
+            <span class="breadcrumb-current" id="breadcrumbCurrent">Product</span>
+        </div>
+    </div>
+
+    <!-- Product Details Section -->
+    <section class="product-page">
+        <div class="container">
+            <div class="product-page-content" id="productDetails">
+                <!-- Product details will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Tabs Section -->
+    <section class="product-tabs-section">
+        <div class="container">
+            <div class="product-tabs" id="productTabs">
+                <!-- Tabs content will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-products">
+        <div class="container">
+            <h2 class="section-title">You May Also Like</h2>
+            <div class="related-products-grid" id="relatedProducts">
+                <!-- Related products will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Home Section -->
+    <section class="back-to-home">
+        <div class="container">
+            <a href="index.html" class="btn btn-secondary">
+                ← Back to Home
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">
+                        RØHN<span class="logo-domain">.in</span>
+                    </h3>
+                    <p class="footer-tagline">Crafted in Shadow. Worn in Power.</p>
+                    <p class="footer-description">Premium essentials for the modern Indian man. Minimalist design meets uncompromising quality.</p>
+                    
+                    <div class="footer-newsletter">
+                        <h4>Stay Connected</h4>
+                        <form class="newsletter-form-footer">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="footer-links-grid">
+                    <div class="footer-column">
+                        <h4>Collections</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#collections">Oversized Tees</a></li>
+                            <li><a href="index.html#collections">Premium Hoodies</a></li>
+                            <li><a href="index.html#collections">Cargo Pants</a></li>
+                            <li><a href="index.html#collections">Winter Collection</a></li>
+                            <li><a href="index.html#collections">Accessories</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#contact">Contact Us</a></li>
+                            <li><a href="#">Shipping Policy</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                            <li><a href="#">Size Guide</a></li>
+                            <li><a href="#">Care Instructions</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul class="footer-links">
+                            <li><a href="index.html#about">Our Story</a></li>
+                            <li><a href="#">Journal</a></li>
+                            <li><a href="index.html#craftsmanship">Craftsmanship</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                            <li><a href="#">Careers</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Connect</h4>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <strong>Email</strong>
+                                <a href="mailto:hello@rohn.in">hello@rohn.in</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Phone</strong>
+                                <a href="tel:+919876543210">+91 98765 43210</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Hours</strong>
+                                <span>Mon-Sat, 10AM-7PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-divider"></div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2025 RØHN.in. All rights reserved.</p>
+                    </div>
+                    
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Facebook" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Twitter" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="Pinterest" class="social-link">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts.js"></script>
+    <script>
+        // Product Page Script
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize common functionality
+            initCommon();
+            
+            // Get product ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get("id");
+            
+            // Find the product
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                // Update breadcrumb
+                document.getElementById('breadcrumbCurrent').textContent = product.name;
+                
+                // Render product details
+                renderProductDetails(product);
+                renderProductTabs(product);
+                renderRelatedProducts(product);
+            } else {
+                // Product not found
+                document.getElementById('productDetails').innerHTML = `
+                    <div class="product-not-found">
+                        <h2>Product Not Found</h2>
+                        <p>Sorry, the product you're looking for doesn't exist.</p>
+                        <a href="index.html" class="btn btn-primary">Back to Home</a>
+                    </div>
+                `;
+            }
+        });
+
+        function initCommon() {
+            // Initialize countdown
+            startCountdown();
+            updateCartUI();
+            
+            // Setup event listeners for search and cart
+            const searchButton = document.getElementById('searchButton');
+            const cartButton = document.getElementById('cartButton');
+            const searchClose = document.getElementById('searchClose');
+            const cartClose = document.getElementById('cartClose');
+            const searchInput = document.getElementById('searchInput');
+            const searchModal = document.getElementById('searchModal');
+            const cartSidebar = document.getElementById('cartSidebar');
+            const mobileMenuButton = document.getElementById('mobileMenuButton');
+            const navMenu = document.getElementById('navMenu');
+            const newsletterForm = document.querySelector('.newsletter-form-footer');
+
+            if (searchButton) {
+                searchButton.addEventListener('click', openSearchModal);
+            }
+            if (cartButton) {
+                cartButton.addEventListener('click', toggleCart);
+            }
+            if (searchClose) {
+                searchClose.addEventListener('click', closeSearchModal);
+            }
+            if (cartClose) {
+                cartClose.addEventListener('click', closeCart);
+            }
+            if (searchInput) {
+                searchInput.addEventListener('input', handleSearchInput);
+            }
+            if (mobileMenuButton && navMenu) {
+                mobileMenuButton.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                });
+            }
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', handleFooterNewsletterSubmit);
+            }
+
+            // Close modals on escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeSearchModal();
+                    closeCart();
+                }
+            });
+
+            // Close search modal when clicking outside
+            if (searchModal) {
+                searchModal.addEventListener('click', (e) => {
+                    if (e.target === searchModal) closeSearchModal();
+                });
+            }
+        }
+
+        function renderProductDetails(product) {
+            const productDetails = document.getElementById('productDetails');
+            
+            productDetails.innerHTML = `
+                <div class="product-images">
+                    <div class="main-product-image">
+                        <img src="${product.images[0]}" alt="${product.name}" id="mainProductImage">
+                    </div>
+                    <div class="product-thumbnails">
+                        ${product.images.map((image, index) => `
+                            <img src="${image}" alt="${product.name} view ${index + 1}" 
+                                 class="thumbnail ${index === 0 ? 'active' : ''}" 
+                                 data-image="${image}"
+                                 onclick="changeMainImage('${image}')">
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <div class="product-badge">${product.tags.includes('new') ? 'NEW' : product.tags.includes('bestseller') ? 'BESTSELLER' : 'PREMIUM'}</div>
+                    
+                    <div class="product-header">
+                        <h1 class="product-title">${product.name}</h1>
+                        <div class="product-price">₹${product.price}</div>
+                    </div>
+                    
+                    <div class="product-rating">
+                        <div class="stars">★★★★★</div>
+                        <span class="rating-text">(42 reviews)</span>
+                    </div>
+                    
+                    <div class="product-description">
+                        <p>${product.description}</p>
+                    </div>
+                    
+                    <div class="product-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>Premium Quality Materials</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>Free Shipping Across India</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✓</span>
+                            <span>30-Day Return Policy</span>
+                        </div>
+                    </div>
+                    
+                    <div class="size-selector">
+                        <div class="size-header">
+                            <h3>Select Size</h3>
+                            <a href="#" class="size-chart-link">Size Guide</a>
+                        </div>
+                        
+                        <div class="size-options">
+                            ${product.sizes.map(size => {
+                                const isOutOfStock = size === 'XXL'; // Example: XXL is out of stock
+                                return `
+                                    <label class="size-option ${isOutOfStock ? 'disabled' : ''}">
+                                        <input type="radio" name="size" value="${size}" 
+                                            ${size === 'M' ? 'checked' : ''} 
+                                            ${isOutOfStock ? 'disabled' : ''}>
+                                        <span class="size-label">${size}</span>
+                                    </label>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-selector">
+                        <label for="quantity">Quantity:</label>
+                        <div class="quantity-controls">
+                            <button type="button" class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10">
+                            <button type="button" class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="product-actions">
+                        <button class="add-to-cart-btn" onclick="addToCartFromProductPage('${product.id}')">
+                            <span class="btn-icon">🛒</span>
+                            Add to Cart
+                        </button>
+                        <button class="wishlist-btn" onclick="addToWishlist('${product.id}')">
+                            <span class="btn-icon">❤</span>
+                            Save for Later
+                        </button>
+                    </div>
+                    
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <strong>SKU:</strong> ${product.id.toUpperCase()}
+                        </div>
+                        <div class="meta-item">
+                            <strong>Category:</strong> ${product.category.charAt(0).toUpperCase() + product.category.slice(1)}
+                        </div>
+                        <div class="meta-item">
+                            <strong>Delivery:</strong> 3-5 business days
+                        </div>
+                        <div class="meta-item">
+                            <strong>Returns:</strong> 30-day easy returns
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderProductTabs(product) {
+            const productTabs = document.getElementById('productTabs');
+            
+            productTabs.innerHTML = `
+                <div class="tabs-header">
+                    <button class="tab-btn active" data-tab="description">Description</button>
+                    <button class="tab-btn" data-tab="features">Features</button>
+                    <button class="tab-btn" data-tab="shipping">Shipping & Returns</button>
+                    <button class="tab-btn" data-tab="reviews">Reviews</button>
+                </div>
+                
+                <div class="tabs-content">
+                    <div class="tab-panel active" id="description">
+                        <h3>Product Description</h3>
+                        <p>${product.description}</p>
+                        <p>Our ${product.name} is meticulously crafted with attention to every detail, ensuring both style and comfort. Designed for the modern Indian man who values quality and sophistication.</p>
+                        
+                        <h4>Key Benefits:</h4>
+                        <ul>
+                            <li>Premium materials for exceptional comfort and durability</li>
+                            <li>Thoughtful design that combines style and functionality</li>
+                            <li>Perfect for various occasions - casual, work, or special events</li>
+                            <li>Easy care and maintenance</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tab-panel" id="features">
+                        <h3>Product Features</h3>
+                        <ul>
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                        
+                        <h4>Material & Care</h4>
+                        <p><strong>Material:</strong> Premium ${product.category === 't-shirts' || product.category === 'hoodies' ? 'Cotton Blend' : 'Technical Fabric'}</p>
+                        <p><strong>Care Instructions:</strong> Machine wash cold, tumble dry low, iron on low heat if needed</p>
+                    </div>
+                    
+                    <div class="tab-panel" id="shipping">
+                        <h3>Shipping Information</h3>
+                        <p>We offer free shipping across India on all orders. Delivery typically takes 3-5 business days.</p>
+                        
+                        <h4>Return Policy</h4>
+                        <p>We offer a 30-day return policy. Items must be unworn, unwashed, and with original tags attached.</p>
+                        
+                        <h4>Shipping Options:</h4>
+                        <ul>
+                            <li><strong>Standard Shipping:</strong> Free (3-5 business days)</li>
+                            <li><strong>Express Shipping:</strong> ₹199 (1-2 business days)</li>
+                            <li><strong>International Shipping:</strong> Available to select countries</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tab-panel" id="reviews">
+                        <h3>Customer Reviews</h3>
+                        <div class="reviews-summary">
+                            <div class="overall-rating">
+                                <div class="rating-score">4.8</div>
+                                <div class="stars">★★★★★</div>
+                                <div class="total-reviews">Based on 42 reviews</div>
+                            </div>
+                        </div>
+                        
+                        <div class="review">
+                            <div class="review-header">
+                                <strong>Rahul S.</strong>
+                                <div class="review-rating">★★★★★</div>
+                            </div>
+                            <p>"Absolutely love the quality and fit. The attention to detail is impressive!"</p>
+                        </div>
+                        
+                        <div class="review">
+                            <div class="review-header">
+                                <strong>Arjun P.</strong>
+                                <div class="review-rating">★★★★☆</div>
+                            </div>
+                            <p>"Great product, but sizing runs slightly large. Would recommend sizing down."</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Add tab switching functionality
+            const tabBtns = productTabs.querySelectorAll('.tab-btn');
+            const tabPanels = productTabs.querySelectorAll('.tab-panel');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.dataset.tab;
+                    
+                    // Remove active class from all buttons and panels
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabPanels.forEach(p => p.classList.remove('active'));
+                    
+                    // Add active class to clicked button and corresponding panel
+                    btn.classList.add('active');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+        }
+
+        function renderRelatedProducts(currentProduct) {
+            const relatedProducts = document.getElementById('relatedProducts');
+            const related = products.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category).slice(0, 4);
+            
+            if (related.length === 0) {
+                relatedProducts.innerHTML = '<p class="no-related">No related products found.</p>';
+                return;
+            }
+            
+            relatedProducts.innerHTML = related.map(product => `
+                <div class="related-product-card" onclick="window.location.href='product.html?id=${product.id}'">
+                    <img src="${product.images[0]}" alt="${product.name}" class="related-product-image">
+                    <div class="related-product-info">
+                        <h4 class="related-product-name">${product.name}</h4>
+                        <div class="related-product-price">₹${product.price}</div>
+                        <button class="quick-view-btn" onclick="event.stopPropagation(); window.location.href='product.html?id=${product.id}'">View Details</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function changeMainImage(imageSrc) {
+            document.getElementById('mainProductImage').src = imageSrc;
+            
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+                if (thumb.dataset.image === imageSrc) {
+                    thumb.classList.add('active');
+                }
+            });
+        }
+
+        let currentQuantity = 1;
+
+        function increaseQuantity() {
+            if (currentQuantity < 10) {
+                currentQuantity++;
+                document.getElementById('quantity').value = currentQuantity;
+            }
+        }
+
+        function decreaseQuantity() {
+            if (currentQuantity > 1) {
+                currentQuantity--;
+                document.getElementById('quantity').value = currentQuantity;
+            }
+        }
+
+        function addToCartFromProductPage(productId) {
+            const selectedSize = document.querySelector('input[name="size"]:checked').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            
+            for (let i = 0; i < quantity; i++) {
+                addToCart(productId, selectedSize);
+            }
+            
+            // Show feedback
+            const button = document.querySelector('.add-to-cart-btn');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<span class="btn-icon">✓</span> Added to Cart!';
+            button.style.backgroundColor = 'var(--accent-2)';
+            
+            setTimeout(() => {
+                button.innerHTML = originalText;
+                button.style.backgroundColor = '';
+            }, 2000);
+            
+            // Open cart sidebar
+            toggleCart();
+        }
+
+        function addToWishlist(productId) {
+            const button = document.querySelector('.wishlist-btn');
+            button.innerHTML = '<span class="btn-icon">✓</span> Saved!';
+            button.style.backgroundColor = 'var(--accent-2)';
+            
+            setTimeout(() => {
+                button.innerHTML = '<span class="btn-icon">❤</span> Save for Later';
+                button.style.backgroundColor = '';
+            }, 2000);
+            
+            // In a real implementation, you would save to localStorage or send to backend
+            console.log('Added to wishlist:', productId);
+        }
+
+        // Common functionality functions (replicated from scripts.js for product page)
+        function openSearchModal() {
+            const searchModal = document.getElementById('searchModal');
+            const searchInput = document.getElementById('searchInput');
+            if (searchModal && searchInput) {
+                searchModal.classList.add('active');
+                searchInput.focus();
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeSearchModal() {
+            const searchModal = document.getElementById('searchModal');
+            const searchInput = document.getElementById('searchInput');
+            const searchResults = document.getElementById('searchResults');
+            if (searchModal && searchInput && searchResults) {
+                searchModal.classList.remove('active');
+                searchInput.value = '';
+                searchResults.innerHTML = '';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function toggleCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar) {
+                cartSidebar.classList.toggle('active');
+                renderCartItems();
+            }
+        }
+
+        function closeCart() {
+            const cartSidebar = document.getElementById('cartSidebar');
+            if (cartSidebar) {
+                cartSidebar.classList.remove('active');
+            }
+        }
+
+        function handleSearchInput(e) {
+            const searchTerm = e.target.value.trim().toLowerCase();
+            const searchResults = document.getElementById('searchResults');
+            
+            if (searchTerm.length === 0) {
+                if (searchResults) searchResults.innerHTML = '';
+                return;
+            }
+            
+            if (searchResults) {
+                searchResults.innerHTML = '<div class="search-loading">Searching...</div>';
+            }
+            
+            setTimeout(() => {
+                performSearch(searchTerm);
+            }, 300);
+        }
+
+        function performSearch(searchTerm) {
+            const searchResults = document.getElementById('searchResults');
+            const results = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.description.toLowerCase().includes(searchTerm) ||
+                product.category.toLowerCase().includes(searchTerm) ||
+                product.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+            );
+            
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('searchResults');
+            if (!searchResults) return;
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">No products found. Try different keywords.</div>';
+                return;
+            }
+            
+            searchResults.innerHTML = results.map(product => `
+                <div class="search-result-item" data-product-id="${product.id}" onclick="window.location.href='product.html?id=${product.id}'">
+                    <img src="${product.images[0]}" alt="${product.name}" class="search-result-image">
+                    <div class="search-result-info">
+                        <div class="search-result-name">${product.name}</div>
+                        <div class="search-result-price">₹${product.price}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function handleFooterNewsletterSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const email = formData.get('email');
+            
+            const submitButton = e.target.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            
+            submitButton.textContent = 'Subscribing...';
+            submitButton.disabled = true;
+            
+            setTimeout(() => {
+                alert(`Thank you for subscribing with ${email}! You'll receive updates on new collections.`);
+                e.target.reset();
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
